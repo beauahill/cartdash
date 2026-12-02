@@ -24,7 +24,7 @@ Both are sealed connectors (a yellow rubber seal on each wire). The colors are t
 
 | | | | |
 |---|---|---|---|
-| **1** light blue: no signal found | **2** black: ground | **3** empty | **4** red: switched 12V |
+| **1** light blue: screen's reverse (BACK) input, no 12 V seen | **2** black: ground | **3** empty | **4** red: switched 12V |
 | **5** empty | **6** empty | **7** white: forward gear | **8** empty |
 | **9** empty | **10** empty | **11** empty | **12** empty |
 | **13** green/yellow: speaker | **14** green: speaker | **15** blue/white: speaker | **16** blue: speaker |
@@ -43,25 +43,51 @@ The face side is the mirror image (left and right swap). Photos of both sides: `
 | 9 pin | 7 | black | | | | Ground |
 | 16 pin | 4 | red | 0 | 12 | Key | Switched 12V |
 | 16 pin | 7 | white | about 0 | about 0 | Up to 12 V in Forward | Forward gear |
-| 16 pin | 1 | light blue | about 0 | about 0 | Nothing | Unknown |
-| 16 pin | 13 | green/yellow | about 0 | about 0 | Nothing | Speaker output, pair with 14 (open circuit: speaker disconnected) |
-| 16 pin | 14 | green | about 0 | about 0 | Nothing | Speaker output, pair with 13 |
-| 16 pin | 15 | blue/white | about 0 | about 0 | Nothing | Speaker output, pair with 16 (open circuit: speaker disconnected) |
-| 16 pin | 16 | blue | about 0 | about 0 | Nothing | Speaker output, pair with 15 |
+| 16 pin | 1 | light blue | about 0 | about 0 | Nothing, R included | The screen board's BACK (reverse) input, see below |
+| 16 pin | 13 | green/yellow | about 0 | about 0 | Nothing | Ground return for 14 (lands on a board GND pin) |
+| 16 pin | 14 | green | about 0 | about 0 | Nothing | Right audio out (board ROUT) |
+| 16 pin | 15 | blue/white | about 0 | about 0 | Nothing | Ground return for 16 (lands on a board GND pin) |
+| 16 pin | 16 | blue | about 0 | about 0 | Nothing | Left audio out (board LOUT) |
 | 16 pin | 2 | black | | | | Ground (0 V to the 9 pin black) |
 
 Notes from the owner and the worksheet:
 - 16 pin red is joined to a yellow wire going into the screen: the factory screen runs its constant and ACC inputs together on switched 12V.
-- 16 pin light blue goes to the underside of the screen. 16 pin white jumps to another connector on the screen's board.
+- 16 pin light blue is soldered straight onto a pad on the screen's board, in the BACK row (see "Inside the factory screen"). 16 pin white jumps to another connector on the screen's board.
 - 9 pin red/blue showing 7.8 V with the key off is most likely leakage into a meter's high input impedance; it is 68 V with the key on.
 - Controls worked for every wire: both blinkers, headlights low and high, brake pedal, park brake, shift F, N, R.
 
 ### What this means
 
-- **No CAN bus at the screen (confirmed).** A powered CAN bus idles at about 2.5 V on both wires and shows 60 or 120 ohms of termination between them; the candidates read millivolts with the key on and open circuit between pairs. They are the screen's two speaker outputs (blue with blue/white, green with green/yellow), to speakers that are no longer connected. The factory screen gets everything it shows from its own wires: blinkers, headlights, forward gear, speed pulse, and pack voltage for its battery gauge.
+- **No CAN bus at the screen (confirmed).** A powered CAN bus idles at about 2.5 V on both wires and shows 60 or 120 ohms of termination between them; the candidates read millivolts with the key on and open circuit between pairs. They are the screen's two audio outputs, each with its ground: green is ROUT with green/yellow, blue is LOUT with blue/white, to speakers that are no longer connected. The screen's board does have CANH and CANL pins, but nothing is connected to them (owner, 2026-12-02). The factory screen gets everything it shows from its own wires: blinkers, headlights, forward gear, speed pulse, and pack voltage for its battery gauge.
 - **For the ESP32, from these plugs:** left turn (9 pin 1), right turn (9 pin 6), headlights (9 pin 2), forward gear (16 pin 7), speed pulse (9 pin 9), switched 12V (16 pin 4), ground (9 pin 7, 16 pin 2).
-- **Not at these plugs**, to be tapped at their switches in Phase 2: brake, park brake, high beam, reverse, speed mode.
+- **Not at these plugs**, to be tapped at their switches in Phase 2: brake, park brake, high beam, speed mode. Reverse too, unless the light blue test below shows the cart grounds 16 pin hole 1 in R.
 - **Speed pulse source unknown.** If it comes from the Tianji controller it stops after the Kelly swap; Kelly RPM is the fallback.
+
+### Inside the factory screen (photos 2026-12-02)
+
+The plug wires end on a 14 pin white connector on the screen's board, labeled in English. Beside it is a column of solder pads, one per connector pin, labeled in Chinese. Photos: `photos/factory-screen-board.jpg`, `photos/factory-screen-board-connector.jpg`.
+
+| Board pin | Wire on it | Plug hole |
+|---|---|---|
+| GND | black | 16 pin 2 |
+| DC-IN | yellow | joined to 16 pin 4 red |
+| ACC | red | 16 pin 4 |
+| GND | green/yellow | 16 pin 13 |
+| ROUT | green | 16 pin 14 |
+| LOUT | blue | 16 pin 16 |
+| GND | blue/white | 16 pin 15 |
+| BACK | light blue, soldered to the pad in this row | 16 pin 1 |
+| CANH, CANL | nothing (owner confirmed) | |
+| GND, AM-IN, GND, FKEY | not checked | |
+
+- The Chinese pad labels follow the connector: the pad beside LOUT reads 左喇叭 ("left speaker") and the one beside the next GND reads 喇叭- ("speaker minus"). The label beside the light blue's pad is mostly under the foam.
+- So 16 pin hole 1 is very likely the screen's **reverse input**. The meter saw no 12 V on it in R. A wire that the cart switches to ground in reverse would look like that too, because a volt reading to ground is about 0 whether the wire is grounded or floating.
+
+**Light blue test (open).** Key off, factory screen still plugged in, park brake on.
+1. Meter on continuity (beep). One probe on the light blue's solder joint, the other on the BACK pin of the white connector (where it is soldered on the board). A beep confirms it is the BACK input.
+2. Meter on ohms. One probe on the light blue's solder joint, the other on the black wire's GND pin at the top of the connector. Read with the rocker in N, then in R, then back in N.
+   - Near 0 ohms in R only: the cart grounds this wire in reverse. The ESP32 can read reverse here, with the opto wired the other way round (LED from switched 12 V to this wire).
+   - No change: this cart does not drive it, and reverse comes from the rocker in Phase 2 as planned.
 
 ### How to re-test a wire
 

@@ -61,11 +61,11 @@ For each digital line also record: switches 12V or switches to ground, voltage, 
 | Is the 12V system isolated from the pack, or does the converter share its negative | Key off, ohms between the converter's input and output negatives; and key on, screen unplugged, volts between harness red/blue and black | done: shared. 0 ohms between the converter's input and output negatives (non-isolated); also seen at the harness with the screen unplugged | `docs/pinout.md` |
 | 16 pin red: switched or constant | Meter, key off and on | done: 12 V with the key on only (switched, ACC) | `docs/pinout.md` |
 | Is there a CAN pair at the screen at all | Two wires at about 2.5 V key on, 60 or 120 ohms between them key off | done: none. Candidates at millivolts key on, open circuit between pairs; they are speaker outputs | `docs/pinout.md` |
-| CANH to CANL resistance, cart off (60 or 120 ohms) | Meter | open | `docs/pinout.md` |
-| CAN idle voltages, key on (about 2.5 V each) | Meter | open | `docs/pinout.md` |
+| CANH to CANL resistance, cart off (60 or 120 ohms) | Meter | not needed: no CAN at the screen. The screen board's CANH and CANL pins have nothing connected (2026-12-02) | `docs/pinout.md` |
+| CAN idle voltages, key on (about 2.5 V each) | Meter | not needed, same reason | `docs/pinout.md` |
 | Speed pulse: amplitude, push-pull or open collector, pulses per wheel turn, source | Scope or meter | partial: found on 9 pin hole 9 (yellow); amplitude, pulses per turn, and source (Tianji or sensor) still open | `docs/pinout.md` |
 | Speed mode lines: driven by a switch or by the Tianji | Meter | not at the screen plugs; find at the switch in Phase 2 | `docs/pinout.md` |
-| Reverse signal | Meter | not at the screen plugs (only forward, 16 pin hole 7); find at the gear rocker in Phase 2 | `docs/pinout.md` |
+| Reverse signal | Meter | partial: 16 pin hole 1 (light blue) goes to the screen board's BACK input, but no 12 V was seen in R. Light blue test in `docs/pinout.md` decides between a ground-switched signal there and a tap at the rocker | `docs/pinout.md` |
 | Where gear D/N/R can be read | Screen plugs, Kelly, or gear rocker | partial: forward is 16 pin hole 7 (12 V in F); reverse from the rocker or the Kelly | `docs/pinout.md` |
 
 ## Factory CAN bus

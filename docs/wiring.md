@@ -56,8 +56,8 @@ Where the converter sits: near the pack (under the seat), so only fused 12 V run
 
 Not connected, tape off each end:
 - **9 pin hole 8 (red/blue): pack voltage, 68 V with the key on.**
-- 16 pin hole 1 (light blue): no signal found.
-- 16 pin holes 13 to 16: the factory screen's speaker outputs, to speakers that are no longer connected. The head unit's speaker outputs could use these wires later.
+- 16 pin hole 1 (light blue): the factory screen's reverse (BACK) input, with no 12 V seen in R. If the light blue test in `docs/pinout.md` shows the cart grounds it in R, it becomes the reverse input.
+- 16 pin holes 13 to 16: the factory screen's audio outputs (14 right, 16 left, 13 and 15 their grounds), to speakers that are no longer connected. The head unit's speaker outputs could use these wires later.
 - Head unit orange/black (Key1) and brown (Key2): steering wheel controls, none on the cart.
 
 ## Inputs to the ESP32 (Phase 2)
