@@ -65,8 +65,8 @@ For each digital line also record: switches 12V or switches to ground, voltage, 
 | CAN idle voltages, key on (about 2.5 V each) | Meter | not needed, same reason | `docs/pinout.md` |
 | Speed pulse: amplitude, push-pull or open collector, pulses per wheel turn, source | Scope or meter | partial: found on 9 pin hole 9 (yellow); amplitude, pulses per turn, and source (Tianji or sensor) still open | `docs/pinout.md` |
 | Speed mode lines: driven by a switch or by the Tianji | Meter | not at the screen plugs; find at the switch in Phase 2 | `docs/pinout.md` |
-| Reverse signal | Meter | partial: 16 pin hole 1 (light blue) goes to the screen board's BACK input, but no 12 V was seen in R. Light blue test in `docs/pinout.md` decides between a ground-switched signal there and a tap at the rocker | `docs/pinout.md` |
-| Where gear D/N/R can be read | Screen plugs, Kelly, or gear rocker | partial: forward is 16 pin hole 7 (12 V in F); reverse from the rocker or the Kelly | `docs/pinout.md` |
+| Reverse signal | Meter | done: 16 pin hole 1 (light blue), 12 V in Reverse (2026-12-03). It is the screen board's BACK input | `docs/pinout.md` |
+| Where gear D/N/R can be read | Screen plugs, Kelly, or gear rocker | done for the factory controller: 16 pin hole 7 is 12 V in F, hole 1 is 12 V in R, neither is N. Recheck both after the Kelly swap | `docs/pinout.md` |
 
 ## Factory CAN bus
 

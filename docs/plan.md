@@ -170,7 +170,7 @@ Notes:
 - The isolated side ground of the transceiver goes only to the Kelly CAN ground. Check whether the Kelly already terminates the bus before adding 120 ohms.
 - The ESP32 has one CAN controller, so it sits on the Kelly bus only.
 - Serial fallback uses RS232 levels and needs an isolated RS232 transceiver. It probably shares the port with the Kelly Bluetooth adapter.
-- Gear source: the factory screen read forward gear from its own wire (16 pin hole 7). After the swap the gear rocker likely wires to the Kelly direction inputs, so the Kelly may report direction; reverse may need a tap at the rocker.
+- Gear source: the factory screen read forward from 16 pin hole 7 and reverse from 16 pin hole 1 (12 V each). After the swap the gear rocker likely wires to the Kelly direction inputs, so recheck both wires; if they go dead, the Kelly may report direction, or tap the rocker.
 - Regen warning: Kelly battery current in the charge direction while pack voltage is above 71 V. Until the Kelly is decoded, use BMS charge current while speed is above 2 mph (charge current while parked is the charger).
 
 ### Phase 5: Home Assistant

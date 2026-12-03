@@ -54,7 +54,7 @@ Sent about 10 times a second.
 | `seq` | integer, required | | | Goes up by 1 for every `state` message. Wraps at 2^32. Gaps mean lost lines. |
 | `t` | integer, required | ms | | Milliseconds since the ESP32 booted. Wraps at 2^32. |
 | `speed_mph` | number | mph | Pulse or Kelly RPM | Which one is set by the `speed_src` config. |
-| `gear` | `"D"`, `"N"`, `"R"` | | TBD | Where gear comes from is still a VERIFY item. |
+| `gear` | `"D"`, `"N"`, `"R"` | | Opto | D while the forward line (16 pin hole 7) is high, R while the reverse line (16 pin hole 1) is high, N when neither. If both read high, send N. |
 | `speed_mode` | string | | Factory lines | `"low"` or `"high"`. Show other values as they are. |
 | `soc_pct` | number | % | BMS | |
 | `pack_v` | number | V | BMS | |

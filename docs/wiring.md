@@ -22,7 +22,7 @@ flowchart LR
   KEY["Cart keyed 12 V: 16 pin hole 4, red"] -->|"red, ACC"| HU
   KEY -->|"ACC sense"| OPTO["Opto board: PC817 per 12 V input, 6N137 for speed"]
   P9["Factory 9 pin: holes 1, 2, 6, 9"] --> OPTO
-  P16["Factory 16 pin: hole 7"] --> OPTO
+  P16["Factory 16 pin: holes 1 and 7"] --> OPTO
   OPTO -->|"3.3 V logic"| ESP
   ESP -->|"USB with VBUS cut: data and ground only"| HU
   ESP -->|"TWAI, Phase 4"| ISO["Isolated CAN transceiver"]
@@ -56,7 +56,6 @@ Where the converter sits: near the pack (under the seat), so only fused 12 V run
 
 Not connected, tape off each end:
 - **9 pin hole 8 (red/blue): pack voltage, 68 V with the key on.**
-- 16 pin hole 1 (light blue): the factory screen's reverse (BACK) input, with no 12 V seen in R. If the light blue test in `docs/pinout.md` shows the cart grounds it in R, it becomes the reverse input.
 - 16 pin holes 13 to 16: the factory screen's audio outputs (14 right, 16 left, 13 and 15 their grounds), to speakers that are no longer connected. The head unit's speaker outputs could use these wires later.
 - Head unit orange/black (Key1) and brown (Key2): steering wheel controls, none on the cart.
 
@@ -69,8 +68,9 @@ Not connected, tape off each end:
 | Right turn | 9 pin hole 6, pink | PC817 | 4 | `turn_right` | |
 | Headlights | 9 pin hole 2, gray/yellow | PC817 | 5 | `low_beam`, `illum` | Reads 0.4 V when off, below the opto's turn-on point |
 | Forward gear | 16 pin hole 7, white | PC817 | 6 | `gear` | Check after the Kelly swap that it still works |
+| Reverse | 16 pin hole 1, light blue | PC817 | 11 | `reverse`, `gear` | 12 V in R. Same check after the Kelly swap. Not wired to the head unit's reverse camera input: without a camera, that would cover the dash with a blank camera screen in R |
 | Speed pulse | 9 pin hole 9, yellow | 6N137 | 7 | `speed_mph` through PCNT | **VERIFY** the amplitude, push-pull or open collector, and pulses per wheel turn before building this channel. Source unknown: may stop after the Kelly swap, then Kelly RPM takes over. |
-| Brake, park brake, high beam, reverse, speed mode | Not at the plugs: tapped at their switches in Phase 2 | PC817 each | 8, 9, 10, 11, 12 | `brake`, `park_brake`, `high_beam`, `reverse`, `speed_mode` | Find each wire with a meter at its switch |
+| Brake, park brake, high beam, speed mode | Not at the plugs: tapped at their switches in Phase 2 | PC817 each | 8, 9, 10, 12 | `brake`, `park_brake`, `high_beam`, `speed_mode` | Find each wire with a meter at its switch |
 
 The opto LED return for every channel above is the factory plug ground (9 pin hole 7 or 16 pin hole 2).
 
